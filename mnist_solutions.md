@@ -1,19 +1,3 @@
-* [MNIST Data](#mnist-data)
-    * [Load the MNIST data](#load-the mnist data)
-    * [Explore the data](#explore-the data)
-    * [Reshaping](#reshaping)
-    * [Train and test split](#train-and test split)
-* [Neural Network Model for Classification](#neural-network model for classification)
-    * [Define the structure for a neural network](#define-the structure for a neural network)
-    * [Compile the model](#compile-the model)
-    * [Train the model](#train-the model)
-* [Model Performance](#model-performance)
-    * [Training history](#training-history)
-    * [Predicting](#predicting)
-    * [Confusion matrix](#confusion-matrix)
-    * [Accuracy](#accuracy)
-
-
 ---
 title: "MNIST with R Keras (solutions)"
 subtitle: "Computer age statistical inference, University of Helsinki"
