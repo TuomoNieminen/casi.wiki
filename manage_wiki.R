@@ -6,11 +6,14 @@
 path <- "../casi/solutions"
 files <- list.files(path = path, pattern = ".Rmd$", full.names = TRUE, recursive = TRUE)
 mdfiles <- sapply(files, rmarkdown::render, quiet = TRUE, output_format = "github_document")
-dependencies <- paste0(tools::file_path_sans_ext(files), "_files")
+file.rename(mdfiles, file.path(getwd(), basename(mdfiles)))
 
-all_files <- c(mdfiles, dependencies)
-newnames <- file.path(getwd(), basename(all_files))
-file.rename(all_files, newnames)
+dependencies <- paste0(tools::file_path_sans_ext(files), "_files")
+for(dep in dependencies) {
+  target <- file.path(getwd(), basename(dep))
+  unlink(target)
+  system( paste0("mv -if -v ", dep, "/*", "  ", target)
+}
 
 # commit and push
 system("git add -A")
