@@ -60,20 +60,13 @@ str(X) # images
 str(y) # labels 
 ```
 
-Plot an image in grey scale using the `image()` function.
-
-``` r
-which <- 20
-image(X[which, , ], col = grey(seq(1,0, length = 256)))
-```
-
 Plot a random sample of 16 images in grey scale using the `image()` function. Is there something problematic about the images from a human perspective? How about from a computer/algorithmic perspective?
 
 ``` r
-indices <- sample(1:nrow(X), 16)
 par(mfrow = c(4, 4), mar = c(0,0,0,0), yaxt = "n", xaxt = "n")
-for(i in indices)
-  "CHANGE ME!" # plot i:th image
+
+for(i in sample(1:nrow(X), 16))
+  image(X[i, , ], col = grey(seq(1,0, length = 256)))
 ```
 
 ### Reshaping
@@ -202,7 +195,6 @@ history
 Further exercises
 =================
 
-TODO
-
 -   Try out a more complicated network by adding an extra layer
--   Use dropout regularisation
+-   Add a convolutional layer and a max pooling layer
+-   Use dropout regularisation to prevent overfitting
