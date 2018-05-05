@@ -25,4 +25,4 @@ update_wiki <- function(folders = c("solutions", "exercises"), base = "../casi")
   system("git commit -m 'programmatically update wiki'")
   system("git push")
 }
-update_wiki("exercises")
+update_wiki()
