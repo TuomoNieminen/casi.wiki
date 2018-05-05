@@ -1,0 +1,219 @@
+MNIST with R Keras
+================
+Tuomo Nieminen
+May 4, 2018
+
+-   [About](#about)
+-   [MNIST Data](#mnist-data)
+    -   [Load the MNIST data](#load-the-mnist-data)
+    -   [Explore the data](#explore-the-data)
+    -   [Reshaping](#reshaping)
+    -   [Train and test split](#train-and-test-split)
+-   [Neural Network Model for Classification](#neural-network-model-for-classification)
+    -   [Define the structure for a neural network](#define-the-structure-for-a-neural-network)
+    -   [Compile the model](#compile-the-model)
+    -   [Train the model](#train-the-model)
+-   [Model Performance](#model-performance)
+    -   [Training history](#training-history)
+    -   [Predicting](#predicting)
+    -   [Confusion matrix](#confusion-matrix)
+    -   [Accuracy](#accuracy)
+-   [Further exercises](#further-exercises)
+
+About
+-----
+
+This exercise follows the MNIST example given in <https://keras.rstudio.com/> with slight modifications. You will learn how to build a simple neural network which learns to classify handwritten digits.
+
+**Prerequisities**
+
+Please install the r package keras in advance:
+
+``` r
+install.packages("keras")
+keras::install_keras()
+```
+
+**Instructions**
+
+This is a tutorial-like exercise where most of the R code needed is given and usable as-is. However, parts in the code marked with "CHANGE ME!" are meant to be changed. Fire up your favourite R editor (RStudio is highly recommended) and follow along!
+
+MNIST Data
+==========
+
+### Load the MNIST data
+
+Load the mnist dataset as `X` and `y` r-objects.
+
+``` r
+library(keras)
+
+mnist <- dataset_mnist()
+X <- mnist$train$x
+y <- mnist$train$y
+```
+
+*NOTE: If you encounter an 'unkown url type' error, open command line and do:*
+
+    source ~/anaconda3/envs/r-tensorflow/bin/activate
+    python
+    from keras.datasets import mnist
+    mnist.load_data()
+
+Then repeat the above R commands.
+
+### Explore the data
+
+Explore the objects with `str()` and/or other suitable R commands. What are their dimensionalities?
+
+``` r
+str(X) # images 
+str(y) # labels 
+```
+
+Plot an image in grey scale using the `image()` function.
+
+``` r
+which <- 20
+image(X[which, , ], col = grey(seq(1,0, length = 256)))
+```
+
+Plot a random sample of 16 images in grey scale using the `image()` function. Is there something problematic about the images from a human perspective? How about from a computer/algorithmic perspective?
+
+``` r
+indices <- sample(1:nrow(X), 16)
+par(mfrow = c(4, 4), mar = c(0,0,0,0), yaxt = "n", xaxt = "n")
+for(i in indices)
+  "CHANGE ME!" # plot i:th image
+```
+
+### Reshaping
+
+Reshape both the X and the y arrays by collapsing X into a matrix and by expanding y to a hot-one encoded matrix.
+
+``` r
+X_ <- array_reshape(X, c(nrow(X), 784)) # reshape X to (n, 784) matrix
+X_ <- X_ / 255 # rescale to 0...1
+y_ <- to_categorical(y) # hot-one encode y
+```
+
+Now look at the first couple observations in `y_`. What is the format of the labels? What is hot-one encoding?
+
+``` r
+"CHANGE ME!"(y_)
+```
+
+### Train and test split
+
+Split the data into train and test sets
+
+``` r
+n <- nrow(X)
+train_indices <- sample(1:n, n*0.8)
+
+x_train <- X_[train_indices , ]
+y_train <- y_[train_indices, ]
+
+x_test <- X_[-train_indices , ]
+y_test <- y_[-train_indices, ]
+```
+
+Neural Network Model for Classification
+=======================================
+
+### Define the structure for a neural network
+
+Use the Keras sequential model to define a neural network model.
+
+``` r
+model <- keras_model_sequential() 
+model %>% 
+  layer_dense(input_shape = c("CHANGE ME!"), units = 64, activation = 'relu') %>% 
+  layer_dense(units = 10, activation = 'softmax')
+```
+
+*hint* Complete the network definition by defining the input shape of the first dense layer. This should correspond to the shape of the input data, ignoring the sample size dimension. e.g. if our data has 3 features, this should be a length one integer vecor with the value 3.
+
+### Compile the model
+
+Define the loss function and the optimizer algorithm
+
+``` r
+model %>% compile(
+  loss = 'categorical_crossentropy',
+  optimizer = optimizer_sgd(),
+  metrics = c('accuracy')
+)
+```
+
+### Train the model
+
+Train the model on 20 epochs by inputting data in batches of 480 observations.
+
+``` r
+history <- model %>% fit(
+  x_train, y_train, 
+  epochs = "CHANGE ME!", 
+  batch_size = "CHANGE ME!", 
+  validation_data = list(x_test, y_test)
+)
+```
+
+Model Performance
+=================
+
+### Training history
+
+``` r
+history
+```
+
+``` r
+plot(history)
+```
+
+### Predicting
+
+Use the model to predict labels on the test data.
+
+``` r
+predicted_proba <- model %>% predict(x_test)
+```
+
+The predictions are given as a vector of probabilities for each label ("soft" predictions). A simple way to evaluate model performance is by converting to "hard" predictions and then comparing the predictions to the actual labels.
+
+Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
+
+``` r
+predicted_label <- max.col(predicted_proba)
+true_label <- max.col(y_test)
+```
+
+### Confusion matrix
+
+A confusion matrix is a cross-tabulation of the true labels and the predicted labels. Compute that matrix.
+
+``` r
+confusion <- "CHANGE ME!"
+confusion
+```
+
+*hint*: `table()`
+
+### Accuracy
+
+Accuracy is the proportion of correctly classified labels. Use the confusion martix to compute the accuracy. Compare it to the accurace reported in the history object.
+
+``` r
+acc <- sum(diag(confusion)) / sum(confusion)
+acc
+history
+```
+
+Further exercises
+=================
+
+TODO
+
+-   Try out a more complicated network by adding an extra layer
+-   Use dropout regularisation
