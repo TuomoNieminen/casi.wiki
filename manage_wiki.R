@@ -3,9 +3,14 @@
 # ----------------------------------------
 
 # create md files from Rmd files
-files <- list.files(path = "../casi/solutions", pattern = ".Rmd$", full.names = TRUE, recursive = TRUE)
-mdfiles <- sapply(files, rmarkdown::render, quiet = TRUE, output_dir = getwd(), output_format = "github_document")
+path <- "../casi/solutions"
+files <- list.files(path = path, pattern = ".Rmd$", full.names = TRUE, recursive = TRUE)
+mdfiles <- sapply(files, rmarkdown::render, quiet = TRUE, output_format = "github_document")
+dependencies <- paste0(tools::file_path_sans_ext(files), "_files")
 
+all_files <- c(mdfiles, dependencies)
+newnames <- file.path(getwd(), basename(all_files))
+file.rename(all_files, newnames)
 # commit and push
 system("git add -A")
 system("git commit -m 'programmatically update wiki'")

@@ -68,7 +68,7 @@ for(i in indices)
   image(X[i, , ], col = grey(seq(1,0, length = 256)))
 ```
 
-![16 randomly sampled digits from the MNIST dataset](/home/tuomo/GitHub/school/casi.wiki/mnist_solutions_files/figure-markdown_github/unnamed-chunk-4-1.png)
+![16 randomly sampled digits from the MNIST dataset](mnist_solutions_files/figure-markdown_github/unnamed-chunk-4-1.png)
 
 ### Reshaping
 
@@ -162,16 +162,16 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3723
-     val_acc: 0.8978
-        loss: 0.3791
-         acc: 0.8962 
+    val_loss: 0.3734
+     val_acc: 0.8942
+        loss: 0.3767
+         acc: 0.8966 
 
 ``` r
 plot(history)
 ```
 
-![](/home/tuomo/GitHub/school/casi.wiki/mnist_solutions_files/figure-markdown_github/unnamed-chunk-12-1.png)
+![](mnist_solutions_files/figure-markdown_github/unnamed-chunk-12-1.png)
 
 ### Predicting
 
@@ -182,20 +182,20 @@ predicted_proba <- model %>% predict(x_test)
 head(predicted_proba)
 ```
 
-                 [,1]         [,2]         [,3]         [,4]         [,5]
-    [1,] 9.963520e-01 2.266142e-07 7.451954e-05 0.0001590109 1.895898e-06
-    [2,] 5.702441e-05 1.143195e-05 1.349293e-03 0.0009350425 9.757333e-01
-    [3,] 1.965162e-03 7.942540e-03 1.783908e-02 0.0114368536 2.484095e-01
-    [4,] 2.339630e-04 9.349228e-01 1.630693e-02 0.0084050139 1.109227e-03
-    [5,] 9.920326e-01 1.312696e-08 4.806684e-06 0.0004057156 1.640544e-07
-    [6,] 1.226105e-03 2.206936e-06 6.883704e-04 0.0001458230 2.743935e-04
-                 [,6]         [,7]         [,8]         [,9]        [,10]
-    [1,] 0.0031981484 4.146716e-05 6.413060e-05 8.595169e-05 2.261184e-05
-    [2,] 0.0001776392 1.723501e-03 1.377462e-04 9.805331e-04 1.889431e-02
-    [3,] 0.0115898931 7.551884e-03 5.459982e-02 8.473343e-02 5.539319e-01
-    [4,] 0.0016608480 9.795940e-04 3.460232e-03 3.049055e-02 2.430917e-03
-    [5,] 0.0070966166 5.238796e-08 9.650283e-05 3.376661e-04 2.582332e-05
-    [6,] 0.0012206354 9.959259e-01 2.150808e-06 2.444368e-04 2.699787e-04
+                 [,1]         [,2]         [,3]        [,4]         [,5]
+    [1,] 0.0001454762 7.731769e-04 0.0005718471 0.992412031 6.204432e-06
+    [2,] 0.0012097225 4.643363e-03 0.0220414698 0.008672467 3.042925e-01
+    [3,] 0.0004192540 6.084049e-02 0.0328680277 0.083271876 7.210944e-05
+    [4,] 0.7619901896 1.929032e-05 0.0026361290 0.016137140 1.309566e-04
+    [5,] 0.0106858425 2.202380e-03 0.0030862088 0.937368572 6.979596e-05
+    [6,] 0.0003209937 4.828762e-02 0.0035492852 0.003631613 8.085878e-01
+                [,6]         [,7]         [,8]        [,9]        [,10]
+    [1,] 0.003009435 1.075422e-05 0.0002563071 0.002172778 0.0006420360
+    [2,] 0.011687967 1.177059e-02 0.0781486258 0.066495419 0.4910378158
+    [3,] 0.003550451 2.678115e-04 0.0010332136 0.815137923 0.0025387728
+    [4,] 0.077113055 8.026835e-03 0.0003840463 0.131794199 0.0017681094
+    [5,] 0.041292094 4.257827e-04 0.0006453431 0.004091589 0.0001324309
+    [6,] 0.053631950 8.056629e-03 0.0033245669 0.052298706 0.0183108374
 
 The predictions are given as a vector of probabilities for each label ("soft" predictions). A simple way to evaluate model performance is by converting to "hard" predictions and then comparing to the actual labels. Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
 
@@ -215,16 +215,16 @@ confusion
 
               predicted_label
     true_label    1    2    3    4    5    6    7    8    9   10
-            1  1117    0    5    4    3   10   14    2   10    3
-            2     0 1350    6    7    0   14    1    4   12    2
-            3     8   17 1056   18   15    7   23   20   47    8
-            4     7    7   21 1048    2   42    7   13   27   24
-            5     1    6   12    1 1048    2   17    2   16   53
-            6    30   17    4   54   19  854   18    4   38   18
-            7    10    7   12    0    9   24 1098    1    8    0
-            8     3   17   22    6   13    4    0 1115    5   41
-            9     7   24   17   40   12   43    8    6 1063   27
-            10    8    2    9   16   51    7    1   34   11 1024
+            1  1153    0    1    4    3   16   12    5   13    0
+            2     0 1260    8   10    1    5    1    6   14    2
+            3    11   12 1024   30   28    6   28   16   43    7
+            4     7    7   33 1046    2   43    8   18   30   11
+            5     4   10    9    0 1029    1   15    3   13   61
+            6    25   14   10   51   20  889   18    3   31   13
+            7    10    6   12    1   13   23 1139    1    8    0
+            8     9   22   18    4   17    1    0 1168    6   39
+            9     8   32   19   49    5   32   14    3  957   27
+            10   11   11    6   19   43    3    0   50    6 1065
 
 ### Accuracy
 
@@ -235,7 +235,7 @@ acc <- sum(diag(confusion)) / sum(confusion)
 acc
 ```
 
-    [1] 0.89775
+    [1] 0.8941667
 
 ``` r
 history
@@ -243,7 +243,7 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3723
-     val_acc: 0.8978
-        loss: 0.3791
-         acc: 0.8962
+    val_loss: 0.3734
+     val_acc: 0.8942
+        loss: 0.3767
+         acc: 0.8966
