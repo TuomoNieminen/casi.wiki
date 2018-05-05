@@ -4,19 +4,8 @@ Tuomo Nieminen
 May 4, 2018
 
 -   [MNIST Data](#mnist-data)
-    -   [Load the MNIST data](#load-the-mnist-data)
-    -   [Explore the data](#explore-the-data)
-    -   [Reshaping](#reshaping)
-    -   [Train and test split](#train-and-test-split)
 -   [Neural Network Model for Classification](#neural-network-model-for-classification)
-    -   [Define the structure for a neural network](#define-the-structure-for-a-neural-network)
-    -   [Compile the model](#compile-the-model)
-    -   [Train the model](#train-the-model)
 -   [Model Performance](#model-performance)
-    -   [Training history](#training-history)
-    -   [Predicting](#predicting)
-    -   [Confusion matrix](#confusion-matrix)
-    -   [Accuracy](#accuracy)
 
 MNIST Data
 ==========
@@ -162,10 +151,10 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3773
-     val_acc: 0.8933
-        loss: 0.3764
-         acc: 0.8975 
+    val_loss: 0.3825
+     val_acc: 0.8944
+        loss: 0.3786
+         acc: 0.8972 
 
 ``` r
 plot(history)
@@ -189,14 +178,14 @@ predictions_labels <- cbind(round(predicted_proba, 2), label = y[-train_indices]
 predictions_labels %>% head() %>% knitr::kable()
 ```
 
-|     0|     1|     2|     3|     4|     5|     6|    7|     8|     9|  label|
-|-----:|-----:|-----:|-----:|-----:|-----:|-----:|----:|-----:|-----:|------:|
-|  1.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|    0|  0.00|  0.00|      0|
-|  0.00|  0.93|  0.02|  0.01|  0.00|  0.00|  0.00|    0|  0.04|  0.00|      1|
-|  0.00|  0.00|  0.00|  0.00|  0.98|  0.00|  0.01|    0|  0.00|  0.01|      4|
-|  0.02|  0.14|  0.23|  0.04|  0.03|  0.25|  0.03|    0|  0.26|  0.00|      5|
-|  0.00|  0.00|  0.01|  0.00|  0.01|  0.00|  0.97|    0|  0.00|  0.00|      6|
-|  0.00|  0.93|  0.02|  0.01|  0.00|  0.00|  0.00|    0|  0.03|  0.00|      1|
+|     0|     1|     2|     3|     4|     5|     6|     7|     8|     9|  label|
+|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|------:|
+|  0.01|  0.00|  0.01|  0.36|  0.00|  0.58|  0.00|  0.01|  0.02|  0.00|      5|
+|  0.00|  0.00|  0.83|  0.00|  0.01|  0.01|  0.00|  0.02|  0.01|  0.12|      2|
+|  0.98|  0.00|  0.00|  0.00|  0.00|  0.02|  0.00|  0.00|  0.00|  0.00|      0|
+|  0.00|  0.01|  0.03|  0.01|  0.21|  0.01|  0.02|  0.11|  0.12|  0.48|      9|
+|  0.00|  0.00|  0.78|  0.14|  0.00|  0.00|  0.00|  0.00|  0.07|  0.00|      2|
+|  0.00|  0.06|  0.03|  0.05|  0.00|  0.00|  0.00|  0.00|  0.87|  0.00|      8|
 
 ### Confusion matrix
 
@@ -218,16 +207,16 @@ confusion
 
               predicted_label
     true_label    1    2    3    4    5    6    7    8    9   10
-            1  1096    0    5    8    3   10   13    1   11    4
-            2     0 1293    5    9    1   12    4    5   15    4
-            3    14   18 1006   20   28    3   42   25   35    7
-            4     8   12   24 1078    0   52    4   10   25   13
-            5     2    4    7    0 1070    3   16    4    7   62
-            6    20   11    9   44   27  908   22    4   45   19
-            7    12    9   11    1   18   22 1127    0   17    0
-            8     9   23   20    4   12    1    1 1154    4   44
-            9     7   22   27   32   11   42    9    7  979   25
-            10    8    7    4   16   37   10    1   40   11 1009
+            1  1115    0    4    5    2    7    8    2   14    2
+            2     0 1305    8   13    2   10    2    1   12    0
+            3     9   19 1024   23   22    3   32   19   26   13
+            4     4    4   42 1044    0   57    8   23   27   16
+            5     3    6    9    1 1072    1    9    3   18   54
+            6    19   14   10   37   18  884   19    7   48   16
+            7    10    6   11    1    9   20 1079    1   11    0
+            8     8   24   21    4   21    1    1 1147    4   35
+            9     6   25   19   28    5   31   16    7 1005   26
+            10   12   10    6   21   55    5    1   54   21 1058
 
 ### Accuracy
 
@@ -238,7 +227,7 @@ acc <- sum(diag(confusion)) / sum(confusion)
 acc
 ```
 
-    [1] 0.8933333
+    [1] 0.8944167
 
 ``` r
 history
@@ -246,7 +235,7 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3773
-     val_acc: 0.8933
-        loss: 0.3764
-         acc: 0.8975
+    val_loss: 0.3825
+     val_acc: 0.8944
+        loss: 0.3786
+         acc: 0.8972
