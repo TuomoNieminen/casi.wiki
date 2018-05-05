@@ -162,10 +162,10 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3827
+    val_loss: 0.3773
      val_acc: 0.8933
-        loss: 0.372
-         acc: 0.8968 
+        loss: 0.3764
+         acc: 0.8975 
 
 ``` r
 plot(history)
@@ -180,28 +180,36 @@ Use the model to predict labels on the test data.
 ``` r
 predicted_proba <- model %>% predict(x_test)
 colnames(predicted_proba) <- 0:9
-predicted_proba %>% head() %>% round(2) %>% knitr::kable()
 ```
 
-|     0|     1|     2|     3|     4|     5|     6|     7|     8|     9|
-|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
-|  0.00|  0.95|  0.01|  0.01|  0.00|  0.00|  0.00|  0.00|  0.03|  0.00|
-|  0.00|  0.94|  0.00|  0.01|  0.00|  0.01|  0.00|  0.00|  0.02|  0.01|
-|  0.01|  0.14|  0.22|  0.02|  0.02|  0.24|  0.02|  0.01|  0.30|  0.00|
-|  0.01|  0.00|  0.93|  0.02|  0.00|  0.00|  0.00|  0.02|  0.01|  0.00|
-|  0.04|  0.00|  0.01|  0.03|  0.01|  0.16|  0.65|  0.00|  0.07|  0.01|
-|  0.05|  0.04|  0.21|  0.27|  0.01|  0.14|  0.16|  0.05|  0.05|  0.03|
+Append the true labels
 
-Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
+``` r
+predictions_labels <- cbind(round(predicted_proba, 2), label = y[-train_indices])
+predictions_labels %>% head() %>% knitr::kable()
+```
+
+|     0|     1|     2|     3|     4|     5|     6|    7|     8|     9|  label|
+|-----:|-----:|-----:|-----:|-----:|-----:|-----:|----:|-----:|-----:|------:|
+|  1.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|    0|  0.00|  0.00|      0|
+|  0.00|  0.93|  0.02|  0.01|  0.00|  0.00|  0.00|    0|  0.04|  0.00|      1|
+|  0.00|  0.00|  0.00|  0.00|  0.98|  0.00|  0.01|    0|  0.00|  0.01|      4|
+|  0.02|  0.14|  0.23|  0.04|  0.03|  0.25|  0.03|    0|  0.26|  0.00|      5|
+|  0.00|  0.00|  0.01|  0.00|  0.01|  0.00|  0.97|    0|  0.00|  0.00|      6|
+|  0.00|  0.93|  0.02|  0.01|  0.00|  0.00|  0.00|    0|  0.03|  0.00|      1|
+
+### Confusion matrix
+
+A confusion matrix is a cross-tabulation of the true labels and the predicted labels.
+
+To build it, first convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
 
 ``` r
 predicted_label <- max.col(predicted_proba)
 true_label <- max.col(y_test)
 ```
 
-### Confusion matrix
-
-A confusion matrix is a cross-tabulation of the true labels and the predicted labels.
+Cross-tabulate predicted labels and true labels.
 
 ``` r
 confusion <- table(true_label, predicted_label)
@@ -210,16 +218,16 @@ confusion
 
               predicted_label
     true_label    1    2    3    4    5    6    7    8    9   10
-            1  1155    0    5    4    5   12   11    2   20    5
-            2     0 1250    8    6    0   10    0    2   13    6
-            3    13   12 1074   24   33    4   34   29   25    6
-            4     4    8   37 1009    1   49    3   10   34    9
-            5     1    4   13    2 1046    2   21    4    9   69
-            6    12   12    7   59   10  913   21   10   45   24
-            7     9    7    9    0    8   17 1100    0   12    0
-            8     8   12   19    4   22    0    1 1122    5   39
-            9     5   30   19   44    4   43   12    7  994   19
-            10   13    3    9   20   50    7    2   44    9 1056
+            1  1096    0    5    8    3   10   13    1   11    4
+            2     0 1293    5    9    1   12    4    5   15    4
+            3    14   18 1006   20   28    3   42   25   35    7
+            4     8   12   24 1078    0   52    4   10   25   13
+            5     2    4    7    0 1070    3   16    4    7   62
+            6    20   11    9   44   27  908   22    4   45   19
+            7    12    9   11    1   18   22 1127    0   17    0
+            8     9   23   20    4   12    1    1 1154    4   44
+            9     7   22   27   32   11   42    9    7  979   25
+            10    8    7    4   16   37   10    1   40   11 1009
 
 ### Accuracy
 
@@ -230,7 +238,7 @@ acc <- sum(diag(confusion)) / sum(confusion)
 acc
 ```
 
-    [1] 0.89325
+    [1] 0.8933333
 
 ``` r
 history
@@ -238,7 +246,7 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3827
+    val_loss: 0.3773
      val_acc: 0.8933
-        loss: 0.372
-         acc: 0.8968
+        loss: 0.3764
+         acc: 0.8975
