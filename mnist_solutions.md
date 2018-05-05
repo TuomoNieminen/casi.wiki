@@ -59,11 +59,11 @@ table(y)
        0    1    2    3    4    5    6    7    8    9 
     5923 6742 5958 6131 5842 5421 5918 6265 5851 5949 
 
-Plot some of the images. Is there anything strange about the images from a human perspective? How about from a computer/algorithmic perspective?
+Plot a random sample of 16 images in grey scale using the `image()` function.
 
 ``` r
-par(mfrow = c(4,4), mar = c(0,0,0,0), xaxt = "n", yaxt = "n")
 indices <- sample(1:nrow(X), 16)
+par(mfrow = c(4,4), mar = c(0,0,0,0), xaxt = "n", yaxt = "n")
 for(i in indices)
   image(X[i, , ], col = grey(seq(1,0, length = 256)))
 ```
@@ -116,7 +116,7 @@ Neural Network Model for Classification
 
 ### Define the structure for a neural network
 
-Use the Keras sequential model to define a neural network model.
+Use the Keras sequential model to define a neural network model. The input shape is (n, 784).
 
 ``` r
 model <- keras_model_sequential() 
@@ -162,10 +162,10 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3734
-     val_acc: 0.8942
-        loss: 0.3767
-         acc: 0.8966 
+    val_loss: 0.3746
+     val_acc: 0.8932
+        loss: 0.3782
+         acc: 0.896 
 
 ``` r
 plot(history)
@@ -183,21 +183,21 @@ head(predicted_proba)
 ```
 
                  [,1]         [,2]         [,3]        [,4]         [,5]
-    [1,] 0.0001454762 7.731769e-04 0.0005718471 0.992412031 6.204432e-06
-    [2,] 0.0012097225 4.643363e-03 0.0220414698 0.008672467 3.042925e-01
-    [3,] 0.0004192540 6.084049e-02 0.0328680277 0.083271876 7.210944e-05
-    [4,] 0.7619901896 1.929032e-05 0.0026361290 0.016137140 1.309566e-04
-    [5,] 0.0106858425 2.202380e-03 0.0030862088 0.937368572 6.979596e-05
-    [6,] 0.0003209937 4.828762e-02 0.0035492852 0.003631613 8.085878e-01
-                [,6]         [,7]         [,8]        [,9]        [,10]
-    [1,] 0.003009435 1.075422e-05 0.0002563071 0.002172778 0.0006420360
-    [2,] 0.011687967 1.177059e-02 0.0781486258 0.066495419 0.4910378158
-    [3,] 0.003550451 2.678115e-04 0.0010332136 0.815137923 0.0025387728
-    [4,] 0.077113055 8.026835e-03 0.0003840463 0.131794199 0.0017681094
-    [5,] 0.041292094 4.257827e-04 0.0006453431 0.004091589 0.0001324309
-    [6,] 0.053631950 8.056629e-03 0.0033245669 0.052298706 0.0183108374
+    [1,] 9.392834e-05 9.558282e-01 1.081515e-02 0.007915506 2.729932e-04
+    [2,] 9.156318e-05 9.509876e-01 3.588757e-03 0.011043164 4.897396e-04
+    [3,] 8.365654e-05 1.620741e-06 1.455395e-03 0.001434905 9.550707e-01
+    [4,] 2.188024e-02 1.745301e-01 1.828332e-01 0.056765106 3.246943e-03
+    [5,] 8.470780e-06 4.109991e-08 3.199987e-05 0.999787629 1.204005e-07
+    [6,] 1.553129e-05 9.730386e-01 2.672711e-03 0.009419889 8.814511e-05
+                 [,6]         [,7]         [,8]         [,9]        [,10]
+    [1,] 2.345116e-03 7.939957e-04 1.860658e-03 1.919334e-02 8.811646e-04
+    [2,] 1.074514e-02 2.403800e-03 5.618969e-03 9.214018e-03 5.817169e-03
+    [3,] 1.678596e-04 1.073277e-03 1.269354e-04 1.180277e-03 3.940524e-02
+    [4,] 1.757440e-01 2.288086e-01 5.639627e-02 6.348244e-02 3.631311e-02
+    [5,] 8.351626e-05 1.124451e-09 1.448578e-05 6.518504e-05 8.520055e-06
+    [6,] 2.083669e-03 7.254316e-04 2.633550e-03 7.369897e-03 1.952800e-03
 
-The predictions are given as a vector of probabilities for each label ("soft" predictions). A simple way to evaluate model performance is by converting to "hard" predictions and then comparing to the actual labels. Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
+Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
 
 ``` r
 predicted_label <- max.col(predicted_proba)
@@ -206,7 +206,7 @@ true_label <- max.col(y_test)
 
 ### Confusion matrix
 
-A confusion matrix is a cross-tabulation of the true labels and the predicted labels. Compute that matrix.
+A confusion matrix is a cross-tabulation of the true labels and the predicted labels.
 
 ``` r
 confusion <- table(true_label, predicted_label)
@@ -215,16 +215,16 @@ confusion
 
               predicted_label
     true_label    1    2    3    4    5    6    7    8    9   10
-            1  1153    0    1    4    3   16   12    5   13    0
-            2     0 1260    8   10    1    5    1    6   14    2
-            3    11   12 1024   30   28    6   28   16   43    7
-            4     7    7   33 1046    2   43    8   18   30   11
-            5     4   10    9    0 1029    1   15    3   13   61
-            6    25   14   10   51   20  889   18    3   31   13
-            7    10    6   12    1   13   23 1139    1    8    0
-            8     9   22   18    4   17    1    0 1168    6   39
-            9     8   32   19   49    5   32   14    3  957   27
-            10   11   11    6   19   43    3    0   50    6 1065
+            1  1142    0    2    5    5    9    8    2   14    2
+            2     0 1299    5    8    2    8    3    4   17    2
+            3    12   14  992   21   28    2   24   17   29    6
+            4     6   10   41 1078    1   57    9   15   28   14
+            5     2    7    8    0 1052    3   16    1   13   66
+            6    22   12   13   47   18  894   20    3   40   24
+            7    17   10   12    0   13   28 1060    0   10    0
+            8    14    9   17    3    9    2    2 1147    7   46
+            9     5   24   18   38    3   40   16    8  994   32
+            10    8   10    5   18   50   11    2   34   15 1061
 
 ### Accuracy
 
@@ -235,7 +235,7 @@ acc <- sum(diag(confusion)) / sum(confusion)
 acc
 ```
 
-    [1] 0.8941667
+    [1] 0.89325
 
 ``` r
 history
@@ -243,7 +243,7 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3734
-     val_acc: 0.8942
-        loss: 0.3767
-         acc: 0.8966
+    val_loss: 0.3746
+     val_acc: 0.8932
+        loss: 0.3782
+         acc: 0.896
