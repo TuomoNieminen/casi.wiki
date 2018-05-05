@@ -12,7 +12,7 @@ dependencies <- paste0(tools::file_path_sans_ext(files), "_files")
 for(dep in dependencies) {
   target <- file.path(getwd(), basename(dep))
   unlink(target)
-  system( paste0("mv -if -v ", dep, "/*", "  ", target)
+  system( paste0("mv -if -v ", dep, "/*", "  ", target))
 }
 
 # commit and push
