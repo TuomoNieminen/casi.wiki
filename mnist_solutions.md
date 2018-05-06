@@ -4,8 +4,19 @@ Tuomo Nieminen
 May 4, 2018
 
 -   [MNIST Data](#mnist-data)
+    -   [Load the MNIST data](#load-the-mnist-data)
+    -   [Explore the data](#explore-the-data)
+    -   [Reshaping](#reshaping)
+    -   [Train and test split](#train-and-test-split)
 -   [Neural Network Model for Classification](#neural-network-model-for-classification)
+    -   [Define the structure for a neural network](#define-the-structure-for-a-neural-network)
+    -   [Compile the model](#compile-the-model)
+    -   [Train the model](#train-the-model)
 -   [Model Performance](#model-performance)
+    -   [Training history](#training-history)
+    -   [Predicting](#predicting)
+    -   [Confusion matrix](#confusion-matrix)
+    -   [Accuracy](#accuracy)
 
 MNIST Data
 ==========
@@ -151,10 +162,10 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3825
-     val_acc: 0.8944
-        loss: 0.3786
-         acc: 0.8972 
+    val_loss: 0.3735
+     val_acc: 0.8966
+        loss: 0.3797
+         acc: 0.8961 
 
 ``` r
 plot(history)
@@ -180,12 +191,12 @@ predictions_labels %>% head() %>% knitr::kable()
 
 |     0|     1|     2|     3|     4|     5|     6|     7|     8|     9|  label|
 |-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|------:|
-|  0.01|  0.00|  0.01|  0.36|  0.00|  0.58|  0.00|  0.01|  0.02|  0.00|      5|
-|  0.00|  0.00|  0.83|  0.00|  0.01|  0.01|  0.00|  0.02|  0.01|  0.12|      2|
-|  0.98|  0.00|  0.00|  0.00|  0.00|  0.02|  0.00|  0.00|  0.00|  0.00|      0|
-|  0.00|  0.01|  0.03|  0.01|  0.21|  0.01|  0.02|  0.11|  0.12|  0.48|      9|
-|  0.00|  0.00|  0.78|  0.14|  0.00|  0.00|  0.00|  0.00|  0.07|  0.00|      2|
-|  0.00|  0.06|  0.03|  0.05|  0.00|  0.00|  0.00|  0.00|  0.87|  0.00|      8|
+|  0.00|  0.93|  0.02|  0.01|  0.00|  0.00|  0.00|  0.00|  0.04|  0.00|      1|
+|  0.00|  0.95|  0.00|  0.01|  0.00|  0.00|  0.00|  0.01|  0.01|  0.01|      1|
+|  0.00|  0.00|  0.00|  0.00|  0.98|  0.00|  0.00|  0.00|  0.00|  0.02|      4|
+|  0.02|  0.04|  0.19|  0.18|  0.00|  0.14|  0.24|  0.12|  0.04|  0.03|      1|
+|  0.00|  0.00|  0.00|  1.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|      3|
+|  0.00|  0.98|  0.00|  0.01|  0.00|  0.00|  0.00|  0.00|  0.01|  0.00|      1|
 
 ### Confusion matrix
 
@@ -207,16 +218,16 @@ confusion
 
               predicted_label
     true_label    1    2    3    4    5    6    7    8    9   10
-            1  1115    0    4    5    2    7    8    2   14    2
-            2     0 1305    8   13    2   10    2    1   12    0
-            3     9   19 1024   23   22    3   32   19   26   13
-            4     4    4   42 1044    0   57    8   23   27   16
-            5     3    6    9    1 1072    1    9    3   18   54
-            6    19   14   10   37   18  884   19    7   48   16
-            7    10    6   11    1    9   20 1079    1   11    0
-            8     8   24   21    4   21    1    1 1147    4   35
-            9     6   25   19   28    5   31   16    7 1005   26
-            10   12   10    6   21   55    5    1   54   21 1058
+            1  1146    0    4    6    3    8   11    4    7    0
+            2     0 1299    6    8    1    6    3    4   20    1
+            3    11   19  981   23   23    2   24   19   30   13
+            4     8    9   42 1095    1   45    9   11   22   17
+            5     3    9    7    0 1066    2   12    1   16   52
+            6    27   10   11   47   14  893   19    4   42   26
+            7    13    7   14    1   14   21 1066    0   14    0
+            8     6   13   16    1   15    2    2 1156    3   42
+            9     9   23   19   40    4   39   10    4  998   32
+            10    9   10    6   20   46   11    1   40   12 1059
 
 ### Accuracy
 
@@ -227,7 +238,7 @@ acc <- sum(diag(confusion)) / sum(confusion)
 acc
 ```
 
-    [1] 0.8944167
+    [1] 0.8965833
 
 ``` r
 history
@@ -235,7 +246,7 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3825
-     val_acc: 0.8944
-        loss: 0.3786
-         acc: 0.8972
+    val_loss: 0.3735
+     val_acc: 0.8966
+        loss: 0.3797
+         acc: 0.8961

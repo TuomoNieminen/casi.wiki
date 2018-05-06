@@ -2,7 +2,7 @@
 # Update wiki .md files and push to github
 # ----------------------------------------
 
-update_wiki <- function(folders = c("solutions", "exercises"), from = "../casi", to = getwd()) {
+update_wiki <- function(folders = c("day5"), from = "../casi", to = getwd()) {
   # create md files from Rmd files
   path <- file.path(from, folders)
   files <- list.files(path = path, pattern = ".Rmd$", full.names = TRUE, recursive = TRUE)
