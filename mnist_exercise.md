@@ -92,8 +92,11 @@ Reshape both the X and the y arrays by collapsing X into a matrix and by expandi
 ``` r
 N <- dim(X)[1]
 NC <- dim(X)[2] * dim(X)[3]
+
 X_ <- array_reshape(X, c(N, NC)) # reshape X to (N, 784) matrix
+
 X_ <- X_ / 255 # rescale to 0...1
+
 y_ <- to_categorical(y) # hot-one encode y
 ```
 
@@ -176,15 +179,13 @@ plot(history)
 
 ### Predicting
 
-Use the model to predict labels on the test data.
+Use the model to predict labels on the test data. The predictions are given as a vector of probabilities for each label ("soft" predictions).
 
 ``` r
 predicted_proba <- model %>% predict(x_test)
 ```
 
-The predictions are given as a vector of probabilities for each label ("soft" predictions). A simple way to evaluate model performance is by converting to "hard" predictions and then comparing the predictions to the actual labels.
-
-Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
+A simple way to evaluate model performance is by converting to "hard" predictions and then comparing the predictions to the actual labels. Convert both the probability predictions and the hot-one encoded test labels to vectors of label indeces.
 
 ``` r
 predicted_label <- max.col(predicted_proba)
