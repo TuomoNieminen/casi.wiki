@@ -75,7 +75,9 @@ for(i in sample(1:nrow(X), 16))
 Reshape both the X and the y arrays by collapsing X into a matrix and by expanding y to a hot-one encoded matrix.
 
 ``` r
-X_ <- array_reshape(X, c(nrow(X), 784)) # reshape X to (n, 784) matrix
+N <- dim(X)[1]
+NC <- dim(X)[2] * dim(X)[3]
+X_ <- array_reshape(X, c(N, NC)) # reshape X to (N, 784) matrix
 X_ <- X_ / 255 # rescale to 0...1
 y_ <- to_categorical(y) # hot-one encode y
 ```
@@ -101,8 +103,7 @@ head(y_) %>% knitr::kable()
 Split the data into train and test sets
 
 ``` r
-n <- nrow(X_)
-train_indices <- sample(1:n, n*0.8)
+train_indices <- sample(1:N, N*0.8)
 
 x_train <- X_[train_indices , ]
 y_train <- y_[train_indices, ]
@@ -121,7 +122,7 @@ Use the Keras sequential model to define a neural network model. The input shape
 ``` r
 model <- keras_model_sequential() 
 model %>% 
-  layer_dense(input_shape = c(784), units = 64, activation = 'relu') %>% 
+  layer_dense(input_shape = dim(x_train)[-1], units = 64, activation = 'relu') %>% 
   layer_dense(units = 10, activation = 'softmax')
 ```
 
@@ -162,10 +163,12 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3735
-     val_acc: 0.8966
-        loss: 0.3797
-         acc: 0.8961 
+    val_loss: 0.3614
+     val_acc: 0.9013
+        loss: 0.366
+         acc: 0.9004 
+
+Plot the accuracy and loss for each pass of the complete dataset, for both train and test data.
 
 ``` r
 plot(history)
@@ -191,10 +194,10 @@ predictions_labels %>% head() %>% knitr::kable()
 
 |     0|     1|     2|     3|     4|     5|     6|     7|     8|     9|  label|
 |-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|------:|
-|  0.00|  0.93|  0.02|  0.01|  0.00|  0.00|  0.00|  0.00|  0.04|  0.00|      1|
-|  0.00|  0.95|  0.00|  0.01|  0.00|  0.00|  0.00|  0.01|  0.01|  0.01|      1|
-|  0.00|  0.00|  0.00|  0.00|  0.98|  0.00|  0.00|  0.00|  0.00|  0.02|      4|
-|  0.02|  0.04|  0.19|  0.18|  0.00|  0.14|  0.24|  0.12|  0.04|  0.03|      1|
+|  0.00|  0.94|  0.02|  0.01|  0.00|  0.00|  0.00|  0.00|  0.03|  0.00|      1|
+|  0.00|  0.96|  0.00|  0.01|  0.00|  0.00|  0.00|  0.00|  0.01|  0.00|      1|
+|  0.00|  0.00|  0.00|  0.00|  0.99|  0.00|  0.00|  0.00|  0.00|  0.01|      4|
+|  0.02|  0.02|  0.25|  0.12|  0.00|  0.25|  0.19|  0.07|  0.03|  0.05|      1|
 |  0.00|  0.00|  0.00|  1.00|  0.00|  0.00|  0.00|  0.00|  0.00|  0.00|      3|
 |  0.00|  0.98|  0.00|  0.01|  0.00|  0.00|  0.00|  0.00|  0.01|  0.00|      1|
 
@@ -218,16 +221,16 @@ confusion
 
               predicted_label
     true_label    1    2    3    4    5    6    7    8    9   10
-            1  1146    0    4    6    3    8   11    4    7    0
-            2     0 1299    6    8    1    6    3    4   20    1
-            3    11   19  981   23   23    2   24   19   30   13
-            4     8    9   42 1095    1   45    9   11   22   17
-            5     3    9    7    0 1066    2   12    1   16   52
-            6    27   10   11   47   14  893   19    4   42   26
-            7    13    7   14    1   14   21 1066    0   14    0
-            8     6   13   16    1   15    2    2 1156    3   42
-            9     9   23   19   40    4   39   10    4  998   32
-            10    9   10    6   20   46   11    1   40   12 1059
+            1  1147    0    1    5    2    8    9    2   12    3
+            2     1 1304    5    6    1    8    3    4   14    2
+            3     9   14  992   23   27    3   24   20   28    5
+            4     3   12   41 1095    1   47   12   12   22   14
+            5     1    9    9    0 1072    4   11    1   13   48
+            6    24   13   13   40   17  904   21    4   35   22
+            7    12    9   11    0   10   31 1063    1   13    0
+            8     3   13   14    3   12    4    1 1172    3   31
+            9     9   22   18   35    5   33    8    9 1006   33
+            10    8    8    7   19   47    9    1   40   15 1060
 
 ### Accuracy
 
@@ -238,7 +241,7 @@ acc <- sum(diag(confusion)) / sum(confusion)
 acc
 ```
 
-    [1] 0.8965833
+    [1] 0.90125
 
 ``` r
 history
@@ -246,7 +249,7 @@ history
 
     Trained on 48,000 samples, validated on 12,000 samples (batch_size=480, epochs=20)
     Final epoch (plot to see history):
-    val_loss: 0.3735
-     val_acc: 0.8966
-        loss: 0.3797
-         acc: 0.8961
+    val_loss: 0.3614
+     val_acc: 0.9013
+        loss: 0.366
+         acc: 0.9004
