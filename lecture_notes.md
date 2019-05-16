@@ -1,7 +1,7 @@
 CASI day 5 lecture notes: Neural networks
 ================
 Tuomo Nieminen
-May 16, 2018
+update on: 2019-05-16
 
 Introduction
 ============
@@ -14,7 +14,9 @@ A simple example is linear regression, where
 
 *f*(*x*)=*w*<sub>0</sub> + ∑<sub>*j* = 1, ..,*p*</sub>*x*<sub>*j*</sub>*w*<sub>*j*</sub>.
 
-A neural network is a highly parametrized model which in theory can learn any smooth predictive relationship *f* : *x* → *y*.
+A neural network is a highly parametrized model which in theory can learn any smooth predictive relationship\* *f* : *x* → *y*.
+
+\*See [universal approximation theory](https://en.wikipedia.org/wiki/Universal_approximation_theorem)
 
 Structure of a neural network
 =============================
@@ -59,10 +61,32 @@ Typical choices for the nonlinear part of the activation functions are
 -   Rectified linear unit (ReLU): *g*(*x*)=*m**a**x*(0, *x*)
 -   Sigmoid: *g*(*x*)=1/(1 + *e*<sup>−*x*</sup>)
 
-Without the nonlinearities, the neural network reduces to a generalized linear model.
+Without the nonlinearities, the neural network reduces to a linear model.
 
-Example: A neural network for classification
---------------------------------------------
+Example 1: Simple linear model as a neural network
+--------------------------------------------------
+
+Say we have the following model
+
+*y* = *w*<sub>0</sub> + *w*<sub>1</sub>*x*<sub>1</sub> + *w*<sub>2</sub>*x*<sub>2</sub>.
+ Let us present it as a neural network.
+
+**Input layer** The input layer has 2 units for inputs *x*<sub>1</sub> and *x*<sub>2</sub>.
+
+**Hidden layers**
+This network has no hidden layers at all
+
+**Output layer**
+The units in the output layer take as input the outputs of the previous layer, which in this case is the input layer (with two units). Let's call these inputs *x*<sub>1</sub> and *x*<sub>2</sub>. The output layer has a single node with the following activation:
+
+$$
+z = w\_0 + w\_1x\_1 + w\_2x\_2  \\\\
+g = I(z) \\\\
+a = g(z)
+$$
+
+Example 2: A neural network for classification
+----------------------------------------------
 
 Say we want to predict one of 10 classes, using the data *x* as input, i.e. we want
 
@@ -91,7 +115,7 @@ A machine learning algorithm is usually trained by first splitting the data into
 Loss function
 -------------
 
-A neural network model is a hierarchical function *f*(*x*; *W*) of the feature vector *x*, and the collection of weights *W*. A loss function is a function defined on a single data point *x*<sub>*i*</sub>, a prediction $\\hat{y}\_i = f(x\_i ; W)$ and target *y*<sub>*i*</sub>, and measures the penalty caused by an error in the prediction. For example the square loss is given by
+A neural network model is a hierarchical function *f*(*x*; *W*) of the feature vector *x*, and the collection of weights *W*. A loss function is a function defined on a single data point *x*<sub>*i*</sub>, a prediction $\\hat{y}\_i = f(x\_i ; W)$ and target *y*<sub>*i*</sub>, and it measures the penalty caused by an error in the prediction. For example the square loss is given by
 
 $$L(f(x\_i ; W), y\_i) = (f(x\_i ; W) - y\_i)^2 = (\\hat{y}\_i - y\_i)^2.$$
 
@@ -119,17 +143,19 @@ where *λ* is a tuning parameter for the penalty function *J*(*W*). For example,
 $$
 \\frac{1}{n} \\sum\_{i = 1, .., n} (\\hat{y}\_i - y\_i)^2,
 $$
- also known as Ordinary Least Squares (OLS). A cost function can be derived via maximum likelihood estimation (possibly adding a penalty term). An MLE is an example of an *objective function*, a general expression for the function to optimize (maximize or minimize).
+
+also known as Ordinary Least Squares (OLS). A cost function can be derived via maximum likelihood estimation (MLE), possibly adding a penalty term. An MLE is an example of an *objective function*, a general expression for the function to optimize (maximize or minimize).
 
 ref: [stats.stackexchange.com](https://stats.stackexchange.com/questions/179026/objective-function-cost-function-loss-function-are-they-the-same-thing)
 
 Gradient Descent
 ----------------
 
-To fit the model, the objective is to minimize the cost function with respect to *W*. There is no analytical solution, so we resort to numerical methods. Given the gradient *Δ**C*(*W*) of the cost function, the gradient descent update on the weights is given by
+To fit the model, the objective is to minimize the cost function with respect to the parameters (weights) *W*. There is no analytical solution, so we resort to numerical methods. An algorithm called Gradient Descent can be used to find the W which minimizes the cost function. Given the gradient *Δ**C*(*W*) of the cost function, the gradient descent update on the weights is given by
 
 *W*<sup>(*k*)</sup> ← *W*<sup>(*k*)</sup> − *α**Δ**C*(*W*<sup>(*k*)</sup>), *k* = 1, ..., *K*,
- where *α* is the learning rate. Gradient descent requires (nonzero, typically random) starting values for all the weights *W*.
+
+where *α* is the learning rate. Gradient descent requires (nonzero, typically random) starting values for all the weights *W*.
 
 Backpropagation to find the gradient of the cost function
 ---------------------------------------------------------
@@ -146,7 +172,8 @@ Stochastic gradient descent
 Rather than process all the observations before making a gradient step, it can be more efficient to process smaller *batches* of data at a time, or even a single data point *i*. The gradient computed for a batch approximates the true gradient.
 
 *E*\[*Δ**C*<sub>*i*</sub>(*W*)\] = *Δ**C*(*W*)
- Using sub samples to compute the gradient is called stochastic gradient descent. Several passes can be made over the training set until the algorithm converges. Data is usually shuffled in between to avoid stucking to poor local minima (hence the term *stochastic*?). An *epoch* of training means that all *n* training samples have been used in gradient steps.
+
+Using sub samples to compute the gradient is called stochastic gradient descent. Several passes can be made over the training set until the algorithm converges. Data is usually shuffled in between to avoid stucking to poor local minima (hence the term *stochastic*?). An *epoch* of training means that all *n* training samples have been used in gradient steps.
 
 Types of networks
 =================
