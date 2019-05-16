@@ -99,7 +99,7 @@ It is generally more useful to learn the probability function
 
 *P*(*y* = *j*|*x*), *j* = 0, 1, ..9
 
-We will define a neural network which produces probabilities for each of the labels. In this example the output layer of the network has 10 units, one for each of the possible class labels. The final nonlinear transformation *g*<sup>(*K*)</sup> in the **output layer** is the \*softmax function
+We will define a neural network which produces probabilities for each of the labels. In this example the output layer of the network has 10 units, one for each of the possible class labels. The final nonlinear transformation *g*<sup>(*K*)</sup> in the **output layer** is the *softmax function*
 
 $$
 g^{(K)}(z\_m^{(K)}; z^{(K)}) = \\frac{exp(z\_m^{(K)})}{\\sum\_{l = 1,..,M} exp(z\_l^{(K)})}
