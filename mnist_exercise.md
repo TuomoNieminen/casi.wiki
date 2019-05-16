@@ -1,7 +1,7 @@
 MNIST with R Keras
 ================
 Tuomo Nieminen
-May 4, 2018
+Updated: 2019-05-16
 
 -   [About](#about)
 -   [Prerequisities](#prerequisities)
