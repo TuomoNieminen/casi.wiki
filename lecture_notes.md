@@ -71,7 +71,8 @@ Say we have the following model
 *y* = *w*<sub>0</sub> + *w*<sub>1</sub>*x*<sub>1</sub> + *w*<sub>2</sub>*x*<sub>2</sub>.
  Let us present it as a neural network.
 
-**Input layer** The input layer has 2 units for inputs *x*<sub>1</sub> and *x*<sub>2</sub>.
+**Input layer**
+The input layer has 2 units for inputs *x*<sub>1</sub> and *x*<sub>2</sub>.
 
 **Hidden layers**
 This network has no hidden layers at all
@@ -79,11 +80,13 @@ This network has no hidden layers at all
 **Output layer**
 The units in the output layer take as input the outputs of the previous layer, which in this case is the input layer (with two units). Let's call these inputs *x*<sub>1</sub> and *x*<sub>2</sub>. The output layer has a single node with the following activation:
 
-$$
-z = w\_0 + w\_1x\_1 + w\_2x\_2  \\\\
-g = I(z) \\\\
-a = g(z)
-$$
+*z* = *w*<sub>0</sub> + *w*<sub>1</sub>*x*<sub>1</sub> + *w*<sub>2</sub>*x*<sub>2</sub>
+
+*g* = *I*(*z*)
+
+*a* = *g*(*z*),
+
+which is the simple linear model.
 
 Example 2: A neural network for classification
 ----------------------------------------------
@@ -117,7 +120,9 @@ Loss function
 
 A neural network model is a hierarchical function *f*(*x*; *W*) of the feature vector *x*, and the collection of weights *W*. A loss function is a function defined on a single data point *x*<sub>*i*</sub>, a prediction $\\hat{y}\_i = f(x\_i ; W)$ and target *y*<sub>*i*</sub>, and it measures the penalty caused by an error in the prediction. For example the square loss is given by
 
-$$L(f(x\_i ; W), y\_i) = (f(x\_i ; W) - y\_i)^2 = (\\hat{y}\_i - y\_i)^2.$$
+$$
+L(f(x\_i ; W), y\_i) = (f(x\_i ; W) - y\_i)^2 = (\\hat{y}\_i - y\_i)^2.
+$$
 
 The *categorical cross-entropy* is often used as the loss function for classification problems. It is equivalent to the multinomial log likelihood. For a 10-class model it is given by
 
